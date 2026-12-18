@@ -1,4 +1,4 @@
-
+%%writefile app.py
 import streamlit as st
 import pickle
 import numpy as np
@@ -6,7 +6,14 @@ import numpy as np
 st.title("Iris Flower Prediction")
 st.write("Predict the Iris flower species")
 
-with open("iris_model.pkl", "rb") as f:
+import os
+import pickle
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "iris_model.pkl")
+
+with open(MODEL_PATH, "rb") as f:
+    model = pickle.load(f)
     model = pickle.load(f)
 
 sl = st.number_input("Sepal Length", 0.0, 10.0, 5.1)
